@@ -1,17 +1,21 @@
-# Local Cybersecurity Scanner
+# RedShield Cyber Command
 
-A local-first cybersecurity scanner app for macOS/Linux/Windows that performs host checks, malware scanning, and mitigation guidance.
+A local-first cybersecurity scanner app for macOS/Linux/Windows that performs host checks, malware scanning, and guided remediation.
 
 ## Important scope note
-No single local tool can detect **all** vulnerabilities. This app provides a practical security baseline scanner and malware-signature check you can run immediately.
+No single local tool can detect **all** vulnerabilities. This app provides a practical baseline scanner with actionable mitigations and safe automatic fixes for selected checks.
 
 ## Features
-- GUI app (Tkinter) for one-click scans
+- Polished desktop GUI (Tkinter) with severity-highlighted findings
 - CLI mode for terminal use and automation
 - Findings grouped by severity (`critical`, `high`, `medium`, `low`, `info`)
 - Mitigation suggestions with platform-aware commands
 - JSON export for reports
 - Malware/virus signature scan support (ClamAV `clamscan`)
+- Auto-fix engine for safe remediations
+  - `fw_001`: Host firewall enable
+  - `upd_001`: Automatic update checks (macOS)
+  - `mac_001`: Gatekeeper enable (macOS)
 
 ## Checks included
 - Host firewall status
@@ -46,6 +50,18 @@ Scan a specific directory for malware signatures:
 python3 main.py --cli --malware-path "$HOME/Downloads"
 ```
 
+CLI auto-fix first fixable failing check:
+
+```bash
+python3 main.py --cli --auto-fix
+```
+
+CLI auto-fix all safe fixable failing checks:
+
+```bash
+python3 main.py --cli --auto-fix-all
+```
+
 Export JSON report:
 
 ```bash
@@ -59,9 +75,15 @@ brew install clamav
 freshclam
 ```
 
+## Notes on automatic remediation
+- Some remediations require administrator privileges.
+- If a fix cannot run due to permissions, the app reports the exact manual command.
+- High-impact changes (like disabling arbitrary services or editing privileged configs) are intentionally not auto-applied by default.
+
 ## Project layout
 - `main.py`: app entrypoint (GUI or CLI)
 - `cyber_scanner/checks.py`: vulnerability posture + malware checks
+- `cyber_scanner/fixes.py`: automatic remediation handlers
 - `cyber_scanner/models.py`: finding models
 - `cyber_scanner/scanner.py`: scan orchestration
 
