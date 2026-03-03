@@ -1,0 +1,78 @@
+{
+  "scanned_at_utc": "2026-03-03T21:24:38.044177+00:00",
+  "hostname": "Kyles-MacBook-Air.local",
+  "os_name": "Darwin 25.3.0",
+  "summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 1,
+    "low": 0,
+    "info": 0,
+    "total_issues": 2
+  },
+  "findings": [
+    {
+      "check_id": "fw_001",
+      "title": "Host firewall is enabled",
+      "severity": "high",
+      "passed": false,
+      "description": "Local firewall should be active to reduce unsolicited inbound attack surface.",
+      "mitigation": "Enable macOS firewall: System Settings -> Network -> Firewall -> On.",
+      "evidence": "Firewall is disabled. (State = 0)"
+    },
+    {
+      "check_id": "enc_001",
+      "title": "Full-disk encryption is enabled",
+      "severity": "info",
+      "passed": true,
+      "description": "Unable to reliably determine FileVault status in this execution environment.",
+      "mitigation": "Run locally with sufficient privileges or verify in System Settings -> Privacy & Security -> FileVault.",
+      "evidence": "Error: Unknown volume or device specifier: '/'."
+    },
+    {
+      "check_id": "upd_001",
+      "title": "Automatic OS update checks are enabled",
+      "severity": "medium",
+      "passed": true,
+      "description": "Frequent update checks reduce window of exposure to known CVEs.",
+      "mitigation": "Enable automatic updates in System Settings -> General -> Software Update.",
+      "evidence": "2026-03-03 15:24:38.008 defaults[65044:1814461] \nThe domain/default pair of (/Library/Preferences/com.apple.SoftwareUpdate, AutomaticCheckEnabled) does not exist | Automatic checking for updates is turned on"
+    },
+    {
+      "check_id": "ssh_001",
+      "title": "SSH root login is restricted",
+      "severity": "high",
+      "passed": true,
+      "description": "Direct root SSH login increases brute-force and credential abuse risk.",
+      "mitigation": "Set `PermitRootLogin no` in /etc/ssh/sshd_config and restart sshd.",
+      "evidence": "PermitRootLogin=not-set"
+    },
+    {
+      "check_id": "ssh_002",
+      "title": "SSH password authentication is disabled",
+      "severity": "medium",
+      "passed": false,
+      "description": "Password-based SSH auth is weaker than key-based auth and MFA-backed access.",
+      "mitigation": "Set `PasswordAuthentication no`, use SSH keys, and restart sshd.",
+      "evidence": "PasswordAuthentication=not-set"
+    },
+    {
+      "check_id": "net_001",
+      "title": "No risky management ports are exposed broadly",
+      "severity": "critical",
+      "passed": true,
+      "description": "Legacy/admin services on public or wildcard interfaces are common lateral movement vectors.",
+      "mitigation": "Disable unused services or bind them to localhost/VPN-only interfaces with firewall ACLs.",
+      "evidence": "No risky exposed listener found"
+    },
+    {
+      "check_id": "perm_001",
+      "title": "Critical system config files are not world-writable",
+      "severity": "high",
+      "passed": true,
+      "description": "World-writable files under /etc may allow local privilege escalation or persistence.",
+      "mitigation": "Remove world-write bits (`chmod o-w <file>`) and restore secure ownership/permissions.",
+      "evidence": "No world-writable /etc files detected"
+    }
+  ]
+}

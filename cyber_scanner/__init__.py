@@ -1,0 +1,1 @@
+"""Local cybersecurity scanner package."""
